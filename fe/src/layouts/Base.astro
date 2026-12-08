@@ -1,0 +1,61 @@
+---
+import Changelog from '../components/Changelog.astro';
+import '../styles/design-system/fonts.css';
+import '../styles/design-system/tokens.css';
+import '../styles/design-system/tokens-dark.css';
+import '../styles.scss';
+
+interface Props {
+  /** Link-preview data of one route. Pages without it get the site's baseline tags. */
+  preview?: { title: string; description: string; image: string | null } | undefined;
+}
+
+const { preview } = Astro.props;
+const siteName = 'Bike One Routes';
+const siteDescription = 'Feierabendrunden für Bike One – Radrouten mit Karte, Distanz und Höhenmetern.';
+const title = preview?.title ?? siteName;
+const description = preview?.description ?? siteDescription;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    {!preview && <meta name="description" content={description} />}
+    <meta property="og:type" content="website" />
+    {!preview && <meta property="og:site_name" content={siteName} />}
+    {preview && <meta property="og:url" content={Astro.url.href} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content={preview?.image ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {
+      preview?.image && (
+        <>
+          <meta property="og:image" content={preview.image} />
+          <meta property="og:image:width" content="800" />
+          <meta property="og:image:height" content="500" />
+          <meta name="twitter:image" content={preview.image} />
+        </>
+      )
+    }
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  </head>
+  <body>
+    <main>
+      <slot />
+    </main>
+    <Changelog />
+    <script>
+      import { inject } from '@vercel/analytics';
+
+      inject({ mode: import.meta.env.DEV ? 'development' : 'production' });
+    </script>
+  </body>
+</html>

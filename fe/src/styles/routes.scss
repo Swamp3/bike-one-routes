@@ -1,0 +1,120 @@
+.routes-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.page-header {
+  margin-bottom: var(--space-7);
+  text-align: center;
+
+  .page-title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-h1);
+  }
+
+  .page-subtitle {
+    color: var(--ink-muted);
+    font-size: var(--text-6);
+  }
+}
+
+.routes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--space-5);
+}
+
+.route-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.route-card-link {
+  display: block;
+  flex: 1 1 auto;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+
+    .route-title {
+      text-decoration: underline;
+    }
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.route-image-container {
+  position: relative;
+  // the ratio of the generated thumbnails (800x500), so nothing is cropped
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+
+  .route-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// the number announced at the ride; same colours in both schemes because the map is always light
+.route-number {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid var(--button-ink);
+  border-radius: var(--radius-pill);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h2);
+  font-variant-numeric: var(--font-numeric);
+}
+
+.route-content {
+  position: relative;
+  padding: var(--space-5);
+
+  .route-title {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-8);
+    text-align: center;
+  }
+}
+
+.route-updated {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  color: var(--ink-faint);
+  font-size: var(--text-1);
+}
+
+.route-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 48rem) {
+  .routes-container {
+    padding: var(--space-6);
+  }
+}

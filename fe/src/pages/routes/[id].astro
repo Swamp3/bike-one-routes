@@ -1,0 +1,166 @@
+---
+import Base from '../../layouts/Base.astro';
+import 'leaflet/dist/leaflet.css';
+import '../../styles/route-detail.scss';
+import { getGpxUrl, getImageUrl, getRouteByShortId, type Route } from '../../lib/appwrite';
+import { setPageStatus } from '../../lib/page-status';
+import {
+  formatDate,
+  formatDistance,
+  formatElevation,
+  formatTime,
+  gpxFileName,
+  parseShortId,
+} from '../../lib/route-format';
+
+type State = { status: 200; route: Route } | { status: 404 } | { status: 503 };
+
+async function load(shortId: number | null): Promise<State> {
+  if (shortId === null) return { status: 404 };
+  try {
+    const route = await getRouteByShortId(shortId);
+    return route ? { status: 200, route } : { status: 404 };
+  } catch (err) {
+    console.error('Error loading route detail:', err);
+    return { status: 503 };
+  }
+}
+
+const state = await load(parseShortId(Astro.params.id));
+setPageStatus(Astro.response, state.status);
+
+const preview =
+  state.status === 200
+    ? {
+        title: `${state.route.title} – Bike One Routes`,
+        description: `${formatDistance(state.route.distance)} · ${formatElevation(state.route.elevation)} Höhenmeter · ${formatTime(state.route.estimatedTime)}`,
+        image: getImageUrl(state.route),
+      }
+    : undefined;
+const gpxUrl = state.status === 200 ? getGpxUrl(state.route) : null;
+---
+
+<Base preview={preview}>
+  <div class="detail-container">
+    <nav class="detail-nav">
+      <a href="/routes" class="back-link" aria-label="Zurück zur Übersicht">← Zurück zur Übersicht</a>
+    </nav>
+
+    {
+      state.status === 404 && (
+        <div class="error-container">
+          <div class="error-message">
+            <h3>Route nicht gefunden</h3>
+            <p>Diese Route existiert nicht oder wurde entfernt.</p>
+            <a href="/routes" class="btn">
+              Zur Übersicht
+            </a>
+          </div>
+        </div>
+      )
+    }
+    {
+      state.status === 503 && (
+        <div class="error-container">
+          <div class="error-message">
+            <h3>Fehler beim Laden</h3>
+            <p>Route konnte nicht geladen werden.</p>
+            <a href={Astro.url.pathname} class="btn">
+              Erneut versuchen
+            </a>
+          </div>
+        </div>
+      )
+    }
+    {
+      state.status === 200 && (
+        <article class="route-detail">
+          <div class="hero">
+            <div
+              class="hero-map"
+              role="img"
+              aria-label={`Karte mit GPX-Track für ${state.route.title}`}
+              data-gpx-url={gpxUrl}
+            />
+            <div class="map-error" hidden />
+          </div>
+
+          <header class="detail-header">
+            <h1 class="detail-title">{state.route.title}</h1>
+            <button type="button" class="btn btn--ghost copy-link" aria-label="Link kopieren" title="Link kopieren">
+              Link kopieren
+            </button>
+          </header>
+
+          <section class="detail-stats stats">
+            <div class="stat">
+              <span class="stat-icon">🚴</span>
+              <span class="stat-value">{formatDistance(state.route.distance)}</span>
+              <span class="stat-label">Distanz</span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">⛰️</span>
+              <span class="stat-value">{formatElevation(state.route.elevation)}</span>
+              <span class="stat-label">Höhenmeter</span>
+            </div>
+            <div class="stat">
+              <span class="stat-icon">⏱️</span>
+              <span class="stat-value">{formatTime(state.route.estimatedTime)}</span>
+              <span class="stat-label">Zeit</span>
+            </div>
+          </section>
+
+          <p class="detail-updated">Aktualisiert: {formatDate(state.route.$updatedAt)}</p>
+
+          <section class="detail-actions">
+            {state.route.stravaUrl ? (
+              <a
+                href={state.route.stravaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Route in Strava öffnen"
+                class="btn btn--ghost"
+              >
+                <img src="/strava.svg" alt="" class="brand-icon" />
+                Strava öffnen
+              </a>
+            ) : (
+              <button type="button" class="btn btn--ghost" disabled>
+                <img src="/strava.svg" alt="" class="brand-icon" />
+                Strava öffnen
+              </button>
+            )}
+            {state.route.komootUrl ? (
+              <a
+                href={state.route.komootUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Route in Komoot öffnen"
+                class="btn btn--ghost"
+              >
+                <img src="/komoot.svg" alt="" class="brand-icon" />
+                Komoot öffnen
+              </a>
+            ) : (
+              <button type="button" class="btn btn--ghost" disabled>
+                <img src="/komoot.svg" alt="" class="brand-icon" />
+                Komoot öffnen
+              </button>
+            )}
+            {gpxUrl ? (
+              <a href={gpxUrl} download={gpxFileName(state.route.title)} rel="noopener" class="btn">
+                GPX herunterladen
+              </a>
+            ) : (
+              <button type="button" class="btn" disabled>
+                GPX herunterladen
+              </button>
+            )}
+          </section>
+        </article>
+      )
+    }
+  </div>
+</Base>
+
+<script src="../../scripts/route-detail.ts"></script>

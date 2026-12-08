@@ -1,43 +1,33 @@
 {
   "name": "bike-one-routes",
-  "version": "1.1.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "changelog": "node scripts/generate-changelog.mjs"
-  },
+  "version": "1.4.0",
+  "type": "module",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "check": "astro check",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "changelog": "node scripts/generate-changelog.mjs",
+    "design": "node scripts/check-design.mjs",
+    "design:sync": "node scripts/sync-design.mjs"
+  },
   "dependencies": {
-    "@angular/common": "^21.2.10",
-    "@angular/compiler": "^21.2.10",
-    "@angular/core": "^21.2.10",
-    "@angular/forms": "^21.2.10",
-    "@angular/platform-browser": "^21.2.10",
-    "@angular/router": "^21.2.10",
-    "@fontsource/nunito": "^5.2.6",
+    "@astrojs/vercel": "12.0.0",
     "@vercel/analytics": "^2.0.1",
-    "appwrite": "^24.2.0",
+    "astro": "7.4.14",
     "leaflet": "^1.9.4",
-    "leaflet-polylinedecorator": "^1.6.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0"
+    "leaflet-polylinedecorator": "^1.6.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.8",
-    "@angular/cli": "^21.2.8",
-    "@angular/compiler-cli": "^21.2.10",
-    "@types/jasmine": "~5.1.0",
+    "@astrojs/check": "^0.9.12",
     "@types/leaflet": "^1.9.21",
-    "@types/node": "^20.17.19",
-    "jasmine-core": "~5.7.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
+    "@types/node": "^24",
+    "sass": "^1.108.2",
     "typescript": "~5.9.3"
   }
 }

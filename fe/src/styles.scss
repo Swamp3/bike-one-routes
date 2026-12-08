@@ -1,8 +1,5 @@
-@use "@fontsource/nunito" as *; // Defaults to weight 400
-@use "@fontsource/nunito/600" as *;
-@use "@fontsource/nunito/700" as *;
+// Tokens and fonts come from styles/design-system/ (see layouts/Base.astro). Colours and type only via var().
 
-/* Global Styles */
 * {
   margin: 0;
   padding: 0;
@@ -12,12 +9,170 @@
 html,
 body {
   min-height: 100%;
-  font-family: "Nunito", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-  background-color: #c3cfe2;
-  background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-  background-repeat: no-repeat;
   min-height: 100vh;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--accent-strong);
+  text-underline-offset: 0.15em;
+
+  &:hover {
+    color: var(--accent-strong-hover);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Button recipe (design-system guidelines, section 6)
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 3rem;
+  min-height: 3rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--button-bg);
+  border-radius: var(--radius);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-weight: 700;
+  font-size: var(--text-base);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--button-bg-hover);
+    background: var(--button-bg-hover);
+    color: var(--button-ink);
+  }
+
+  &--ghost {
+    border-color: var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+
+    &:hover {
+      border-color: var(--ink);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+  }
+
+  &:disabled {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--ink-faint);
+    cursor: not-allowed;
+  }
+
+  // third-party icons are black SVGs
+  .brand-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:disabled .brand-icon {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn .brand-icon {
+    filter: invert(1);
+  }
+}
+
+// Error and stats, shared by the list and the detail page
+.error-container {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+}
+
+.error-message {
+  max-width: 26rem;
+  padding: var(--space-6);
+  border: 1px solid var(--accent-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+
+  h3 {
+    margin-bottom: var(--space-4);
+    color: var(--accent-strong);
+    font-size: var(--text-9);
+
+    &::before {
+      content: '⚠ ' / '';
+    }
+  }
+
+  p {
+    margin-bottom: var(--space-5);
+    color: var(--ink-muted);
+  }
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+
+  .stat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    text-align: center;
+  }
+
+  .stat-icon {
+    font-size: var(--text-10);
+  }
+
+  .stat-value {
+    font-weight: 700;
+    font-size: var(--text-6);
+    font-variant-numeric: var(--font-numeric);
+  }
+
+  .stat-label {
+    color: var(--ink-muted);
+    font-size: var(--text-1);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
 }

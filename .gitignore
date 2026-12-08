@@ -6,6 +6,8 @@
 # Compiled output
 /dist
 /fe/dist
+/fe/.astro
+/fe/.vercel
 /tmp
 /out-tsc
 /bazel-out
@@ -38,8 +40,6 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
-/.angular/cache
-/fe/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage

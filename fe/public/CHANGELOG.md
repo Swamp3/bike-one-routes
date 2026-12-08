@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.4.0 — 2026-12-08
+
+### Features
+
+- **routes:** show the route number on each card
+
+### Fixes
+
+- **routes:** show the whole map preview and three cards per row
+
+## v1.3.0 — 2026-12-08
+
+### Features
+
+- **app:** migrate the frontend from Angular to Astro
+
+## v1.2.0 — 2026-12-08
+
+### Features
+
+- **app:** adopt the Bike One design system
+- **app:** show route thumbnail/title when a route link is shared
+
 ## v1.1.0 — 2026-09-16
 
 ### Features

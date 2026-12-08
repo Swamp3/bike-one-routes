@@ -8,7 +8,7 @@ export interface TrackPoint {
 /**
  * Regex-based GPX point extraction (trkpt, falling back to rtept) - the same
  * fallback convention as parseGpxTrack in browser-script.ts / the frontend's
- * route-detail.component.ts, just without needing a DOMParser since this runs
+ * route-detail.ts, just without needing a DOMParser since this runs
  * in plain Node, not a browser page.
  */
 export function parseGpxPoints(gpxText: string): TrackPoint[] {

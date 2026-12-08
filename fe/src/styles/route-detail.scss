@@ -1,0 +1,129 @@
+.detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.detail-nav {
+  margin-bottom: var(--space-5);
+}
+
+.back-link {
+  font-weight: 600;
+  font-size: var(--text-3);
+  text-decoration: none;
+}
+
+.route-detail {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.hero {
+  position: relative;
+  // keeps Leaflet's z-indexes (up to 1000) below the app's dialog
+  isolation: isolate;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--surface-2);
+
+  .hero-map {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-error {
+    position: absolute;
+    bottom: var(--space-3);
+    left: 50%;
+    z-index: 500;
+    max-width: 90%;
+    overflow: hidden;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--accent-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-weight: 600;
+    font-size: var(--text-2);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) 0;
+
+  .detail-title {
+    font-size: var(--text-h2);
+  }
+
+  .btn {
+    white-space: nowrap;
+  }
+}
+
+.detail-stats {
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-updated {
+  margin: var(--space-4) var(--space-5) 0;
+  color: var(--ink-faint);
+  font-size: var(--text-1);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+
+  .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 48rem) {
+  .detail-container {
+    padding: var(--space-6);
+  }
+
+  .hero {
+    height: 420px;
+  }
+
+  .detail-header {
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .detail-stats {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .detail-updated {
+    margin-inline: var(--space-6);
+  }
+
+  .detail-actions {
+    padding: var(--space-5) var(--space-6) var(--space-6);
+
+    .btn {
+      flex: 0 0 auto;
+    }
+  }
+}
