@@ -21,7 +21,7 @@
 
 .routes-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
   gap: var(--space-5);
 }
 
@@ -55,7 +55,8 @@
 
 .route-image-container {
   position: relative;
-  height: 200px;
+  // the ratio of the generated thumbnails (800x500), so nothing is cropped
+  aspect-ratio: 8 / 5;
   overflow: hidden;
 
   .route-image {
