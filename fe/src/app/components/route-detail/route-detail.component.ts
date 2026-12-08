@@ -21,6 +21,7 @@ import {
   formatTime,
   gpxFileName,
 } from '../../../lib/route-format';
+import { tokens } from '../../../styles/design-system/tokens.mjs';
 
 type LatLng = [number, number];
 
@@ -230,7 +231,7 @@ export class RouteDetailComponent implements OnInit, OnDestroy {
       }
 
       const polyline = L.polyline(points, {
-        color: '#fa4616',
+        color: tokens['--accent'],
         weight: 4,
         opacity: 0.9,
       }).addTo(map);
@@ -250,7 +251,7 @@ export class RouteDetailComponent implements OnInit, OnDestroy {
               polygon: false,
               pathOptions: {
                 stroke: true,
-                color: '#ffffff',
+                color: tokens['--surface'],
                 weight: 6,
                 opacity: 1,
                 fill: false,
@@ -273,7 +274,7 @@ export class RouteDetailComponent implements OnInit, OnDestroy {
               polygon: false,
               pathOptions: {
                 stroke: true,
-                color: '#fa4616',
+                color: tokens['--accent'],
                 weight: 3,
                 opacity: 1,
                 fill: false,
@@ -290,9 +291,9 @@ export class RouteDetailComponent implements OnInit, OnDestroy {
 
       L.circleMarker(points[0], {
         radius: 7,
-        color: '#ffffff',
+        color: tokens['--surface'],
         weight: 2,
-        fillColor: '#16a34a',
+        fillColor: tokens['--ok'],
         fillOpacity: 1,
       })
         .addTo(map)
@@ -300,9 +301,9 @@ export class RouteDetailComponent implements OnInit, OnDestroy {
       if (points.length > 1) {
         L.circleMarker(points[points.length - 1], {
           radius: 7,
-          color: '#ffffff',
+          color: tokens['--surface'],
           weight: 2,
-          fillColor: '#0c2340',
+          fillColor: tokens['--header-bg'],
           fillOpacity: 1,
         })
           .addTo(map)

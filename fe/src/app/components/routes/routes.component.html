@@ -16,7 +16,7 @@
     <div class="error-message">
       <h3>Fehler beim Laden</h3>
       <p>{{ error() }}</p>
-      <button type="button" (click)="loadRoutes()" class="retry-button">
+      <button type="button" (click)="loadRoutes()" class="btn">
         Erneut versuchen
       </button>
     </div>
@@ -42,7 +42,7 @@
         <div class="route-content">
           <h3 class="route-title">{{ route.title }}</h3>
 
-          <div class="route-stats">
+          <div class="stats">
             <div class="stat">
               <span class="stat-icon">🚴</span>
               <span class="stat-value">{{
@@ -81,9 +81,9 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Route in Strava öffnen"
-          class="action-button strava-button"
+          class="btn btn--ghost"
         >
-          <img src="/strava.svg" alt="Strava" class="strava-icon" />
+          <img src="/strava.svg" alt="Strava" class="brand-icon" />
         </a>
         } @if (route.komootUrl) {
         <a
@@ -91,15 +91,15 @@
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Route in Komoot öffnen"
-          class="action-button komoot-button"
+          class="btn btn--ghost"
         >
-          <img src="/komoot.svg" alt="Komoot" class="komoot-icon" />
+          <img src="/komoot.svg" alt="Komoot" class="brand-icon" />
         </a>
         }
 
         <button
           type="button"
-          class="action-button gpx-button"
+          class="btn"
           (click)="downloadGpx(route)"
         >
           GPX

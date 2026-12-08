@@ -1,131 +1,34 @@
-@use 'sass:color';
-
-$primary: #0c2340;
-$primary-dark: #081a2f;
-$secondary: #fa4616;
-$tertiary: #ffffff;
-
-$gray-medium: #666;
-$gray-dark: #333;
-$gray-light: #f3f3f3;
-$gray-lighter: #f8f8f8;
-
-$error-red: #c33;
-$error-background: #fee;
-$error-border: #fcc;
-
-$shadow-light: rgba(0, 0, 0, 0.1);
-$shadow-medium: rgba(0, 0, 0, 0.15);
-
 .detail-container {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: var(--space-4);
 }
 
 .detail-nav {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-5);
 }
 
 .back-link {
-  color: $primary;
-  text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
-  transition: color 0.2s;
-
-  &:hover {
-    color: $secondary;
-  }
-}
-
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 2rem;
-
-  .loading-spinner {
-    width: 40px;
-    height: 40px;
-    border: 4px solid $gray-light;
-    border-top: 4px solid $primary;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 1rem;
-  }
-
-  p {
-    color: $gray-medium;
-    font-size: 1.1rem;
-  }
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.error-container {
-  display: flex;
-  justify-content: center;
-  padding: 4rem 2rem;
-}
-
-.error-message {
-  text-align: center;
-  background: $error-background;
-  border: 1px solid $error-border;
-  border-radius: 8px;
-  padding: 2rem;
-  max-width: 420px;
-
-  h3 {
-    color: $error-red;
-    margin: 0 0 1rem 0;
-  }
-
-  p {
-    color: $gray-medium;
-    margin: 0 0 1.5rem 0;
-  }
-}
-
-.retry-button {
-  display: inline-block;
-  background: $primary;
-  color: $tertiary;
-  border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--text-3);
   text-decoration: none;
-  transition: background-color 0.2s;
-
-  &:hover {
-    background: $primary-dark;
-  }
 }
 
 .route-detail {
-  background: $tertiary;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px $shadow-light;
   overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
 }
 
 .hero {
   position: relative;
+  // keeps Leaflet's z-indexes (up to 1000) below the app's dialog
+  isolation: isolate;
   width: 100%;
-  height: 420px;
+  height: 220px;
   overflow: hidden;
-  background: $gray-light;
+  background: var(--surface-2);
 
   .hero-map {
     width: 100%;
@@ -134,198 +37,93 @@ $shadow-medium: rgba(0, 0, 0, 0.15);
 
   .map-error {
     position: absolute;
-    bottom: 0.75rem;
+    bottom: var(--space-3);
     left: 50%;
-    transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.95);
-    color: $error-red;
-    padding: 0.5rem 0.875rem;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    font-weight: 600;
-    box-shadow: 0 2px 8px $shadow-light;
     z-index: 500;
-    pointer-events: none;
-    white-space: nowrap;
     max-width: 90%;
     overflow: hidden;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--accent-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--accent-strong);
+    font-weight: 600;
+    font-size: var(--text-2);
     text-overflow: ellipsis;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    pointer-events: none;
   }
 }
 
 .detail-header {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 2rem 2rem 0 2rem;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-5) 0;
 
   .detail-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: $primary;
-    margin: 0;
-    line-height: 1.2;
+    font-size: var(--text-h2);
   }
 
-  .share-button {
-    background: $gray-lighter;
-    color: $primary;
-    border: 1px solid $gray-light;
-    padding: 0.6rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: background-color 0.2s;
+  .btn {
     white-space: nowrap;
-
-    &:hover {
-      background: $gray-light;
-    }
   }
 }
 
 .detail-stats {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid $gray-light;
-
-  .stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    flex: 1;
-
-    &-icon {
-      font-size: 1.75rem;
-      margin-bottom: 0.5rem;
-    }
-
-    &-value {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: $primary;
-      margin-bottom: 0.25rem;
-    }
-
-    &-label {
-      font-size: 0.85rem;
-      color: $gray-medium;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-  }
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--line);
 }
 
 .detail-updated {
-  margin: 1rem 2rem 0;
-  font-size: 0.8rem;
-  color: $gray-medium;
+  margin: var(--space-4) var(--space-5) 0;
+  color: var(--ink-faint);
+  font-size: var(--text-1);
 }
 
 .detail-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
-  padding: 1.5rem 2rem 2rem 2rem;
+  gap: var(--space-3);
+  padding: var(--space-5);
 
-  .action-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.95rem;
-    font-weight: 600;
-    transition: all 0.2s ease;
-    height: 44px;
-    padding: 0 1.25rem;
-    color: $tertiary;
-
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .brand-icon {
-      width: 20px;
-      height: 20px;
-      filter: brightness(0) invert(1);
-    }
-
-    &.strava-button {
-      background: $secondary;
-
-      &:hover:not(:disabled) {
-        background: color.adjust($secondary, $lightness: -10%);
-        transform: translateY(-2px);
-      }
-    }
-
-    &.komoot-button {
-      background: #00aa00;
-
-      &:hover:not(:disabled) {
-        background: color.adjust(#00aa00, $lightness: -10%);
-        transform: translateY(-2px);
-      }
-    }
-
-    &.gpx-button {
-      background: $primary;
-
-      &:hover:not(:disabled) {
-        background: $primary-dark;
-        transform: translateY(-2px);
-      }
-    }
-
-    &:active:not(:disabled) {
-      transform: translateY(0);
-    }
+  .btn {
+    flex: 1 1 100%;
   }
 }
 
-@media (max-width: 768px) {
+@media (min-width: 48rem) {
   .detail-container {
-    padding: 1rem;
+    padding: var(--space-6);
   }
 
   .hero {
-    height: 220px;
+    height: 420px;
   }
 
   .detail-header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 1.5rem 1.25rem 0 1.25rem;
-
-    .detail-title {
-      font-size: 1.5rem;
-    }
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-6) var(--space-6) 0;
   }
 
   .detail-stats {
-    padding: 1rem 1.25rem;
-    gap: 0.5rem;
+    padding: var(--space-5) var(--space-6);
+  }
 
-    .stat-value {
-      font-size: 1.05rem;
-    }
+  .detail-updated {
+    margin-inline: var(--space-6);
   }
 
   .detail-actions {
-    padding: 1rem 1.25rem 1.5rem 1.25rem;
+    padding: var(--space-5) var(--space-6) var(--space-6);
 
-    .action-button {
-      flex: 1 1 100%;
+    .btn {
+      flex: 0 0 auto;
     }
   }
 }

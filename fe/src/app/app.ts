@@ -10,76 +10,71 @@ import packageJson from '../../package.json';
   styles: `
     .app-version {
       position: fixed;
-      bottom: 8px;
-      right: 12px;
-      font: inherit;
-      font-size: 0.7rem;
-      color: rgba(255, 255, 255, 0.4);
+      bottom: var(--space-2);
+      right: var(--space-3);
+      font-size: var(--text-1);
+      color: var(--ink-faint);
       background: none;
       border: none;
-      padding: 0;
       cursor: pointer;
-      z-index: 1000;
+      z-index: var(--z-header);
     }
 
     .app-version:hover {
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--ink);
     }
 
     .changelog-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: var(--scrim-70);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
-      z-index: 2000;
+      padding: var(--space-4);
+      z-index: var(--z-skip);
     }
 
     .changelog-panel {
-      background: #ffffff;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       width: 100%;
       max-width: 640px;
       max-height: 80vh;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     }
 
     .changelog-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1rem 1.5rem;
-      border-bottom: 1px solid #f3f3f3;
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--line);
     }
 
     .changelog-header h2 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #0c2340;
+      font-size: var(--text-8);
     }
 
     .changelog-close {
+      min-width: 44px;
+      min-height: 44px;
       background: none;
       border: none;
-      font-size: 1.5rem;
+      font-size: var(--text-10);
       line-height: 1;
       cursor: pointer;
-      color: #666;
-      padding: 0;
+      color: var(--ink-muted);
     }
 
     .changelog-body {
-      margin: 0;
-      padding: 1.5rem;
+      padding: var(--space-5);
       overflow-y: auto;
       white-space: pre-wrap;
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.85rem;
-      color: #333;
+      font-family: var(--font-mono);
+      font-size: var(--text-1);
     }
   `,
 })

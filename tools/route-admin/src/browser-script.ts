@@ -1,3 +1,5 @@
+import { tokens } from '../../../fe/src/styles/design-system/tokens.mjs';
+
 /**
  * Runs inside the headless page as a plain <script> tag (not compiled by
  * esbuild/tsx) so Puppeteer's page.evaluate() call sites can stay tiny,
@@ -64,7 +66,7 @@ window.drawRoute = function (points) {
     });
 
     const polyline = L.polyline(points, {
-      color: '#fa4616',
+      color: '${tokens['--accent']}',
       weight: 4,
       opacity: 0.9,
     }).addTo(map);
@@ -83,7 +85,7 @@ window.drawRoute = function (points) {
             polygon: false,
             pathOptions: {
               stroke: true,
-              color: '#ffffff',
+              color: '${tokens['--surface']}',
               weight: 6,
               opacity: 1,
               fill: false,
@@ -105,7 +107,7 @@ window.drawRoute = function (points) {
             polygon: false,
             pathOptions: {
               stroke: true,
-              color: '#fa4616',
+              color: '${tokens['--accent']}',
               weight: 3,
               opacity: 1,
               fill: false,
@@ -121,17 +123,17 @@ window.drawRoute = function (points) {
 
     L.circleMarker(points[0], {
       radius: 7,
-      color: '#ffffff',
+      color: '${tokens['--surface']}',
       weight: 2,
-      fillColor: '#16a34a',
+      fillColor: '${tokens['--ok']}',
       fillOpacity: 1,
     }).addTo(map);
     if (points.length > 1) {
       L.circleMarker(points[points.length - 1], {
         radius: 7,
-        color: '#ffffff',
+        color: '${tokens['--surface']}',
         weight: 2,
-        fillColor: '#0c2340',
+        fillColor: '${tokens['--header-bg']}',
         fillOpacity: 1,
       }).addTo(map);
     }

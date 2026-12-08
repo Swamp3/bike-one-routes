@@ -1,0 +1,50 @@
+/* GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. The dark scheme (the shop imports it, the website does not). An explicit data-theme wins over the system setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --surface-2: #2c2c2c;
+  --line: #3d3d3d;
+  --line-strong: #7b848c;
+  --ink: #f8f9fa;
+  --ink-muted: #ced4da;
+  --ink-faint: #9aa1a8;
+  --accent: #e63946;
+  --accent-strong: #ff6b78;
+  --accent-strong-hover: #ff8a94;
+  --accent-ink: #121212;
+  --button-bg: #c92a37;
+  --button-bg-hover: #a8222d;
+  --button-ink: #ffffff;
+  --ok: #51cf66;
+  --ok-bg: #193420;
+  --wait: #fcc419;
+  --wait-bg: #3b2d0d;
+  --focus: #ff6b78;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --surface-2: #2c2c2c;
+    --line: #3d3d3d;
+    --line-strong: #7b848c;
+    --ink: #f8f9fa;
+    --ink-muted: #ced4da;
+    --ink-faint: #9aa1a8;
+    --accent: #e63946;
+    --accent-strong: #ff6b78;
+    --accent-strong-hover: #ff8a94;
+    --accent-ink: #121212;
+    --button-bg: #c92a37;
+    --button-bg-hover: #a8222d;
+    --button-ink: #ffffff;
+    --ok: #51cf66;
+    --ok-bg: #193420;
+    --wait: #fcc419;
+    --wait-bg: #3b2d0d;
+    --focus: #ff6b78;
+  }
+}

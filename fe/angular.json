@@ -36,7 +36,12 @@
                 "output": "/assets"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles/design-system/fonts.css",
+              "src/styles/design-system/tokens.css",
+              "src/styles/design-system/tokens-dark.css",
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {
@@ -99,7 +104,12 @@
                 "output": "/assets"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "src/styles/design-system/fonts.css",
+              "src/styles/design-system/tokens.css",
+              "src/styles/design-system/tokens-dark.css",
+              "src/styles.scss"
+            ]
           }
         }
       }

@@ -16,7 +16,7 @@ A modern web application for managing and displaying cycling routes for "Bike On
 - **Random Selection**: Routes are randomly selected on-site to add excitement
 - **Strava / Komoot**: Direct links for detailed navigation
 - **Responsive Design**: Works on desktop and mobile
-- **Typography**: Nunito font family
+- **Design system**: Bike One tokens and fonts (Space Grotesk, Inter), light and dark following the browser setting
 
 ## Tech stack
 
@@ -59,6 +59,18 @@ Output ends up in `fe/dist/bike-one-routes/browser/` and is deployed as a static
 cd fe
 pnpm test
 ```
+
+### Design system
+
+Tokens and fonts are a copy of `bike-one-shop/design-system/dist` in `fe/src/styles/design-system/`. Do not edit the copy by hand.
+
+```bash
+cd fe
+pnpm design:sync   # update the copy (expects ../../bike-one-shop, or pass the dist path)
+pnpm design        # no colour literals, raw font sizes or unknown tokens in src/
+```
+
+Map thumbnails use the same tokens; regenerate them with `tools/route-admin` after a colour change.
 
 ### Backend (self-hosted Appwrite)
 

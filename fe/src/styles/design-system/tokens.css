@@ -1,0 +1,86 @@
+/* GENERATED from design-system v1.3.0 (tokens/tokens.json) by scripts/build.mjs. Do not edit: change the source, then run `npm run build` in design-system/ and `design:sync` in the app. */
+:root {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f5;
+  --line: #dee2e6;
+  --line-strong: #7b848c; /* border of a control (ghost button): 3:1 against the light surfaces */
+  --ink: #212529;
+  --ink-muted: #495057;
+  --ink-faint: #666e76;
+  --accent: #e63946;
+  --accent-strong: #c92a37;
+  --accent-strong-hover: #a8222d;
+  --accent-ink: #ffffff;
+  --button-bg: #c92a37;
+  --button-bg-hover: #a8222d;
+  --button-ink: #ffffff;
+  --ok: #277c38;
+  --ok-bg: #ebfbee;
+  --wait: #a85700;
+  --wait-bg: #fff3bf;
+  --focus: #e63946;
+  --header-bg: #121212;
+  --header-surface: #1e1e1e;
+  --header-surface-2: #222222;
+  --header-line: #333333;
+  --header-text: #ffffff;
+  --header-muted: #c2c2c2;
+  --header-line-strong: #6b6b6b;
+  --header-accent: #ff6b78;
+  --focus-on-dark: #ffffff;
+  --header-hover: rgb(255 255 255 / 0.102);
+  --header-outline: rgb(255 255 255 / 0.502);
+
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', Arial, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-numeric: tabular-nums;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 999px;
+  --container: 72rem;
+  --header-h: 4rem;
+
+  --scrim-12: rgb(18 18 18 / 0.122);
+  --scrim-20: rgb(18 18 18 / 0.2);
+  --scrim-31: rgb(18 18 18 / 0.314);
+  --scrim-40: rgb(18 18 18 / 0.4);
+  --scrim-70: rgb(18 18 18 / 0.702);
+  --scrim-73: rgb(18 18 18 / 0.733);
+  --scrim-85: rgb(18 18 18 / 0.851);
+  --scrim-90: rgb(18 18 18 / 0.902);
+  --scrim-94: rgb(18 18 18 / 0.941);
+
+  --text-1: 0.85rem;
+  --text-2: 0.9rem;
+  --text-3: 0.95rem;
+  --text-4: 1.05rem;
+  --text-5: 1.075rem;
+  --text-6: 1.1rem;
+  --text-7: 1.15rem;
+  --text-8: 1.25rem;
+  --text-9: 1.35rem;
+  --text-10: 1.5rem;
+  --text-11: 1.6rem;
+  --text-base: 1rem;
+  --text-h1: clamp(1.75rem, 1rem + 4vw, 3rem);
+  --text-h2: clamp(1.6rem, 1.1rem + 2vw, 2.4rem);
+
+  --z-under: -2;
+  --z-shade: -1;
+  --z-raised: 2;
+  --z-header: 50;
+  --z-skip: 100;
+
+  --motion-slow: 0.6s;
+}
