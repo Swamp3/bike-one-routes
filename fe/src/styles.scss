@@ -1,4 +1,4 @@
-// Tokens and fonts come from styles/design-system/ (see angular.json). Colours and type only via var().
+// Tokens and fonts come from styles/design-system/ (see layouts/Base.astro). Colours and type only via var().
 
 * {
   margin: 0;
@@ -114,32 +114,7 @@ a {
   }
 }
 
-// Loading, error and stats, shared by the list and the detail page
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-8) var(--space-6);
-  color: var(--ink-muted);
-  font-size: var(--text-6);
-}
-
-.loading-spinner {
-  width: 40px;
-  height: 40px;
-  border: 4px solid var(--line);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+// Error and stats, shared by the list and the detail page
 .error-container {
   display: flex;
   justify-content: center;

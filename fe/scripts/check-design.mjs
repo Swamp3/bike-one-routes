@@ -25,7 +25,7 @@ assert.equal(problems('color: #fff; background: rgba(0,0,0,.5); font-size: 1rem;
 const css = readFileSync(join(src, 'styles/design-system/tokens.css'), 'utf8');
 const tokens = new Set([...css.matchAll(/^\s*(--[\w-]+):/gm)].map((m) => m[1]));
 const failures = readdirSync(src, { recursive: true })
-  .filter((file) => /\.(scss|css|ts|html)$/.test(file) && !file.startsWith('styles/design-system/'))
+  .filter((file) => /\.(scss|css|ts|html|astro)$/.test(file) && !file.startsWith('styles/design-system/'))
   .flatMap((file) => problems(readFileSync(join(src, file), 'utf8').replace(/<meta name="theme-color"[^>]*>/g, ''), tokens).map((p) => `src/${file}: ${p}`));
 
 console.log(failures.length ? failures.join('\n') : 'design: ok');

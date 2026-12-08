@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/routes.scss';
+import { getActiveRoutes, getGpxUrl, getImageUrl, type Route } from '../../lib/appwrite';
+import { setPageStatus } from '../../lib/page-status';
+import {
+  formatDate,
+  formatDistance,
+  formatElevation,
+  formatTime,
+  gpxFileName,
+} from '../../lib/route-format';
+
+let routes: Route[] | null = null;
+try {
+  routes = await getActiveRoutes();
+} catch (err) {
+  console.error('Error loading routes:', err);
+}
+setPageStatus(Astro.response, routes ? 200 : 503);
+---
+
+<Base>
+  <div class="routes-container">
+    <header class="page-header">
+      <h1 class="page-title">Bike One Feierabendrunden</h1>
+      <p class="page-subtitle">Welche Runde gefahren wird, entscheiden wir vor Ort.</p>
+    </header>
+
+    {
+      !routes ? (
+        <div class="error-container">
+          <div class="error-message">
+            <h3>Fehler beim Laden</h3>
+            <p>Failed to load routes. Please try again later.</p>
+            <a href="/routes" class="btn">
+              Erneut versuchen
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div class="routes-grid">
+          {routes.length === 0 && <p class="empty-state">Keine Routen gefunden.</p>}
+          {routes.map((route) => {
+            const gpxUrl = getGpxUrl(route);
+            return (
+              <article class="route-card">
+                <a
+                  href={`/routes/${route.shortId}`}
+                  class="route-card-link"
+                  aria-label={`Details zu ${route.title} anzeigen`}
+                >
+                  <div class="route-image-container">
+                    <img
+                      src={getImageUrl(route) ?? '/route-placeholder.svg'}
+                      alt={route.title}
+                      class="route-image"
+                      loading="lazy"
+                    />
+                  </div>
+
+                  <div class="route-content">
+                    <h3 class="route-title">{route.title}</h3>
+
+                    <div class="stats">
+                      <div class="stat">
+                        <span class="stat-icon">🚴</span>
+                        <span class="stat-value">{formatDistance(route.distance)}</span>
+                        <span class="stat-label">Distanz</span>
+                      </div>
+                      <div class="stat">
+                        <span class="stat-icon">⛰️</span>
+                        <span class="stat-value">{formatElevation(route.elevation)}</span>
+                        <span class="stat-label">Höhenmeter</span>
+                      </div>
+                      <div class="stat">
+                        <span class="stat-icon">⏱️</span>
+                        <span class="stat-value">{formatTime(route.estimatedTime)}</span>
+                        <span class="stat-label">Zeit</span>
+                      </div>
+                    </div>
+
+                    <div class="route-updated">{formatDate(route.$updatedAt)}</div>
+                  </div>
+                </a>
+
+                <div class="route-actions">
+                  {route.stravaUrl && (
+                    <a
+                      href={route.stravaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Route in Strava öffnen"
+                      class="btn btn--ghost"
+                    >
+                      <img src="/strava.svg" alt="Strava" class="brand-icon" />
+                    </a>
+                  )}
+                  {route.komootUrl && (
+                    <a
+                      href={route.komootUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Route in Komoot öffnen"
+                      class="btn btn--ghost"
+                    >
+                      <img src="/komoot.svg" alt="Komoot" class="brand-icon" />
+                    </a>
+                  )}
+                  {gpxUrl ? (
+                    <a href={gpxUrl} download={gpxFileName(route.title)} rel="noopener" class="btn">
+                      GPX
+                    </a>
+                  ) : (
+                    <button type="button" class="btn" disabled>
+                      GPX
+                    </button>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</Base>

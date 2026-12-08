@@ -1,0 +1,117 @@
+---
+import packageJson from '../../package.json';
+---
+
+<button type="button" class="app-version" aria-haspopup="dialog">v{packageJson.version}</button>
+
+<dialog class="changelog-panel" aria-label="Changelog">
+  <div class="changelog-header">
+    <h2>Changelog</h2>
+    <form method="dialog">
+      <button class="changelog-close" aria-label="Schließen">&times;</button>
+    </form>
+  </div>
+  <pre class="changelog-body">Lädt…</pre>
+</dialog>
+
+<script>
+  const openButton = document.querySelector<HTMLButtonElement>('.app-version');
+  const dialog = document.querySelector<HTMLDialogElement>('.changelog-panel');
+  const body = dialog?.querySelector<HTMLPreElement>('.changelog-body');
+
+  if (openButton && dialog && body) {
+    let changelog: Promise<string> | undefined;
+
+    const load = async (): Promise<string> => {
+      try {
+        const response = await fetch('/CHANGELOG.md');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.text();
+      } catch (err) {
+        console.error('Error loading changelog:', err);
+        return 'Changelog konnte nicht geladen werden.';
+      }
+    };
+
+    openButton.addEventListener('click', async () => {
+      dialog.showModal();
+      changelog ??= load();
+      body.textContent = await changelog;
+    });
+
+    // the children fill the dialog, so a click on the dialog itself is a click on the backdrop
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .app-version {
+    position: fixed;
+    bottom: var(--space-2);
+    right: var(--space-3);
+    font-size: var(--text-1);
+    color: var(--ink-faint);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: var(--z-header);
+  }
+
+  .app-version:hover {
+    color: var(--ink);
+  }
+
+  .changelog-panel {
+    /* the global reset removes the browser's centring margin */
+    margin: auto;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    width: calc(100% - 2 * var(--space-4));
+    max-width: 640px;
+    max-height: 80vh;
+  }
+
+  .changelog-panel[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .changelog-panel::backdrop {
+    background: var(--scrim-70);
+  }
+
+  .changelog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .changelog-header h2 {
+    font-size: var(--text-8);
+  }
+
+  .changelog-close {
+    min-width: 44px;
+    min-height: 44px;
+    background: none;
+    border: none;
+    font-size: var(--text-10);
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink-muted);
+  }
+
+  .changelog-body {
+    padding: var(--space-5);
+    overflow-y: auto;
+    white-space: pre-wrap;
+    font-family: var(--font-mono);
+    font-size: var(--text-1);
+  }
+</style>

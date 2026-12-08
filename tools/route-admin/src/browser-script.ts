@@ -7,8 +7,8 @@ import { tokens } from '../../../fe/src/styles/design-system/tokens.mjs';
  * `__name(...)` helper that doesn't exist once Puppeteer serializes just the
  * function body into the page, which breaks anything more than a one-liner.
  *
- * parseGpxTrack is ported verbatim from
- * fe/src/app/components/route-detail/route-detail.component.ts, and drawRoute
+ * parseGpxTrack is the same logic as in
+ * fe/src/scripts/route-detail.ts, and drawRoute
  * mirrors that same file's renderMap() styling, so thumbnails match the
  * in-app map.
  */

@@ -1,10 +1,5 @@
 import 'leaflet';
 
-declare module 'leaflet-polylinedecorator' {
-  const _default: unknown;
-  export default _default;
-}
-
 declare module 'leaflet' {
   interface SymbolOptions {
     pixelSize?: number;

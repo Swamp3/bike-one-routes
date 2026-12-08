@@ -6,7 +6,7 @@ A modern web application for managing and displaying cycling routes for "Bike On
 
 | Directory | Purpose |
 | --------- | ------- |
-| [`fe/`](fe/) | **Frontend**: Angular 20 app, `package.json`, SSR, Appwrite **client** SDK. Run all UI commands from here. |
+| [`fe/`](fe/) | **Frontend**: Astro site, server-rendered on Vercel. Reads the public Appwrite REST API. Run all UI commands from here. |
 | [`be/`](be/) | **Backend / ops**: Self-hosted Appwrite `docker-compose.yml` + `.env` running on the server. |
 | [`tools/route-admin/`](tools/route-admin/) | **Ops scripts**: Regenerates a route's map thumbnail from its GPX track, and recomputes its distance/elevation/estimated time. Appwrite **server** SDK. |
 
@@ -20,7 +20,7 @@ A modern web application for managing and displaying cycling routes for "Bike On
 
 ## Tech stack
 
-- **Frontend** (`fe/`): Angular 20, standalone components, Appwrite Web SDK
+- **Frontend** (`fe/`): Astro 7 (server output, `@astrojs/vercel`), TypeScript, SCSS, Leaflet on the route page. No UI framework
 - **Data**: Appwrite (database + storage); instance is **self-hosted** (see [`be/`](be/))
 - **Package manager**: pnpm
 
@@ -28,9 +28,9 @@ A modern web application for managing and displaying cycling routes for "Bike On
 
 ### Prerequisites
 
-- Node.js (LTS)
+- Node.js 24
 - pnpm
-- Self-hosted Appwrite instance and IDs filled in `fe/src/environments/environment.ts`
+- Self-hosted Appwrite instance and its IDs in `fe/src/lib/appwrite.ts`
 
 ### Frontend
 
@@ -40,24 +40,25 @@ pnpm install
 pnpm start
 ```
 
-Open `http://localhost:4200/`.
+Open `http://localhost:4321/`.
 
-Update [`fe/src/environments/environment.ts`](fe/src/environments/environment.ts) (and `environment.prod.ts` for production builds) with your Appwrite **endpoint** and **project ID**. Database and routes table IDs live in [`fe/src/lib/appwrite.ts`](fe/src/lib/appwrite.ts).
+The Appwrite **endpoint**, **project ID**, database, table and bucket IDs are one `config` object in [`fe/src/lib/appwrite.ts`](fe/src/lib/appwrite.ts). The routes table and the files are publicly readable, so there is no API key.
 
-### Build
+### Build and deploy
 
 ```bash
 cd fe
-pnpm run build
+pnpm build
 ```
 
-Output ends up in `fe/dist/bike-one-routes/browser/` and is deployed as a static SPA on Vercel (see [`fe/vercel.json`](fe/vercel.json)).
+Vercel (root directory `fe/`) renders the pages on request. Successful pages are cached on the CDN for 5 minutes and then refreshed in the background, so a new or changed route needs no rebuild. The build output lands in `fe/.vercel/output/`; the adapter has no local preview server, use the Vercel preview deployment instead.
 
-### Tests
+### Tests and checks
 
 ```bash
 cd fe
-pnpm test
+pnpm test    # node --test
+pnpm check   # astro check
 ```
 
 ### Design system
