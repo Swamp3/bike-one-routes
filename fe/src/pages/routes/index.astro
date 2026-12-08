@@ -48,7 +48,7 @@ setPageStatus(Astro.response, routes ? 200 : 503);
                 <a
                   href={`/routes/${route.shortId}`}
                   class="route-card-link"
-                  aria-label={`Details zu ${route.title} anzeigen`}
+                  aria-label={`Details zu Route ${route.shortId}: ${route.title} anzeigen`}
                 >
                   <div class="route-image-container">
                     <img
@@ -57,6 +57,7 @@ setPageStatus(Astro.response, routes ? 200 : 503);
                       class="route-image"
                       loading="lazy"
                     />
+                    <span class="route-number">{route.shortId}</span>
                   </div>
 
                   <div class="route-content">

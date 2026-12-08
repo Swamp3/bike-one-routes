@@ -54,6 +54,7 @@
 }
 
 .route-image-container {
+  position: relative;
   height: 200px;
   overflow: hidden;
 
@@ -62,6 +63,25 @@
     height: 100%;
     object-fit: cover;
   }
+}
+
+// the number announced at the ride; same colours in both schemes because the map is always light
+.route-number {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 3px solid var(--button-ink);
+  border-radius: var(--radius-pill);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h2);
+  font-variant-numeric: var(--font-numeric);
 }
 
 .route-content {
