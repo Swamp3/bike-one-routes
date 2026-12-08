@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4.0 — 2026-12-08
+
+### Features
+
+- **routes:** show the route number on each card
+
+### Fixes
+
+- **routes:** show the whole map preview and three cards per row
+
 ## v1.3.0 — 2026-12-08
 
 ### Features
