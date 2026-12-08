@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.0 — 2026-12-08
+
+### Features
+
+- **app:** migrate the frontend from Angular to Astro
+
 ## v1.2.0 — 2026-12-08
 
 ### Features
